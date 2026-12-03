@@ -1054,11 +1054,15 @@ function demoBar() {
 /* compact bar used while recording: only the controls a presenter needs on screen */
 function recBar() {
   const u = S.user;
+  const tries = !u ? '' : u.role === 'Client' ? `<option value="foreign">Open another client's proposal (UC-04 E4)</option>`
+    : u.role === 'TeamMember' ? `<option value="payments">Open the Payments page (NFR-03)</option>` : '';
   return `<b>Demo</b><span><b>${dow(S.today)} ${fmtDate(S.today)}</b></span>
     <button class="btn sec small" onclick="nextWorkingDay()" title="Moves to the next working day and runs the 00:00 job">Next day ▸</button>
     <label>Sign in as <select style="max-width:200px" onchange="if(this.value)signInAs(S.accounts[this.value])"><option value="">choose…</option>${S.accounts.map((a, i) => `<option value="${i}" ${u === a ? 'selected' : ''}>${a.name} · ${ROLE_LABEL[a.role]}</option>`).join('')}</select></label>
     <label>Gateway <select onchange="S.gatewayResult=this.value"><option value="success" ${S.gatewayResult === 'success' ? 'selected' : ''}>success</option><option value="declined" ${S.gatewayResult === 'declined' ? 'selected' : ''}>declined</option></select></label>
+    ${tries ? `<label><select style="max-width:180px" onchange="tryException(this.value)"><option value="">Try an exception…</option>${tries}</select></label>` : ''}
     <button class="btn sec small" onclick="showOutbox()">Emails (${S.outbox.length})</button>
+    <button class="btn sec small" onclick="resetDemo()">Reset</button>
     <span style="flex:1"></span>
     <button class="btn sec small" onclick="REC=false;render()">Exit recording mode</button>`;
 }
